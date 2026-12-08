@@ -21,6 +21,7 @@ class PublicacionAdapter(private val datos: List<Publicacion>) :
         val autores: TextView = p.findViewById(R.id.autores)
         val fecha: TextView = p.findViewById(R.id.fecha)
         val doi: TextView = p.findViewById(R.id.doi)
+        val pastillaDoi: android.view.View = p.findViewById(R.id.pastillaDoi)
         val pdf: MaterialButton = p.findViewById(R.id.pdf)
         val html: MaterialButton = p.findViewById(R.id.html)
     }
@@ -32,9 +33,11 @@ class PublicacionAdapter(private val datos: List<Publicacion>) :
         val x = datos[pos]
         h.titulo.text = x.titulo
         h.seccion.text = x.seccion
-        h.autores.text = x.autores
-        h.fecha.text = x.fecha
+        h.autores.text = "Autores: ${x.autores}"
+        h.fecha.text = "Publicado el: ${x.fecha}"
         h.doi.text = x.doi
+        h.pastillaDoi.visibility = if (x.doi.isBlank()) android.view.View.GONE else android.view.View.VISIBLE
+        h.pastillaDoi.setOnClickListener { Enlaces.abrirDoi(it.context, x.doi) }
         h.pdf.isEnabled = x.pdf.isNotBlank()
         h.html.isEnabled = x.html.isNotBlank()
         h.pdf.setOnClickListener { Enlaces.descargar(it.context, x.pdf) }

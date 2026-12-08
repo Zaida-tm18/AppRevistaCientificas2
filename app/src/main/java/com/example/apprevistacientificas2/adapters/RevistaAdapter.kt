@@ -27,7 +27,7 @@ class RevistaAdapter(private val datos: List<Revista>) :
     override fun onBindViewHolder(h: Holder, pos: Int) {
         val x = datos[pos]
         h.titulo.text = x.nombre
-        h.sigla.text = x.sigla.uppercase()
+        h.sigla.text = "REVISTA UTEQ · ${x.sigla.uppercase()}"
         h.descripcion.text = HtmlCompat.fromHtml(
             x.descripcion, HtmlCompat.FROM_HTML_MODE_LEGACY
         ).toString()
@@ -38,6 +38,8 @@ class RevistaAdapter(private val datos: List<Revista>) :
             val i = Intent(it.context, IssuesActivity::class.java)
             i.putExtra("journal_id", x.id)
             i.putExtra("titulo", x.nombre)
+            i.putExtra("sigla", x.sigla)
+            i.putExtra("portada", x.portada)
             it.context.startActivity(i)
         }
     }

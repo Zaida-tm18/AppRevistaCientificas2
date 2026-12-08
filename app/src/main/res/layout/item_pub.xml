@@ -2,38 +2,58 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp" app:cardCornerRadius="14dp"
-    app:cardBackgroundColor="#FFFFFF" app:strokeColor="#D6E4D9"
-    app:strokeWidth="1dp" app:cardElevation="2dp">
+    style="@style/Tarjeta" android:layout_marginBottom="10dp">
     <LinearLayout android:orientation="vertical" android:padding="14dp"
         android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:id="@+id/seccion" android:textColor="#17623B"
-            android:textStyle="bold" android:textSize="12sp"
-            android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/titulo" android:layout_marginTop="5dp"
-            android:textColor="#22382C" android:textStyle="bold"
-            android:textSize="18sp" android:layout_width="match_parent"
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                android:layout_marginEnd="8dp" android:background="@drawable/bg_icono"
+                android:padding="4dp" android:src="@drawable/ic_documento"
+                app:tint="@color/dorado" android:importantForAccessibility="no" />
+            <View style="@style/Barra" />
+            <TextView android:id="@+id/seccion" style="@style/TituloTarjeta"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_marginTop="8dp" android:background="@color/borde" />
+        <TextView android:id="@+id/titulo" android:layout_marginTop="10dp"
+            android:textColor="@color/texto" android:textStyle="bold"
+            android:textSize="14sp" android:layout_width="match_parent"
             android:layout_height="wrap_content" />
-        <TextView android:id="@+id/autores" android:layout_marginTop="7dp"
-            android:textColor="#59675C" android:textSize="13sp"
-            android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/fecha" android:layout_marginTop="5dp"
-            android:textColor="#59675C" android:textSize="12sp"
-            android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <TextView android:id="@+id/doi" android:layout_marginTop="4dp"
-            android:textColor="#59675C" android:textSize="12sp"
-            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/autores" style="@style/TextoGris"
+            android:layout_marginTop="8dp" />
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView style="@style/IconoPequeno" android:src="@drawable/ic_calendario"
+                app:tint="@color/texto_gris" />
+            <TextView android:id="@+id/fecha" style="@style/TextoGris"
+                android:layout_marginStart="6dp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/pastillaDoi" style="@style/Pastilla">
+            <ImageView style="@style/IconoPequeno" android:src="@drawable/ic_info" />
+            <TextView android:id="@+id/doi" style="@style/PastillaTexto"
+                android:textStyle="normal" android:maxLines="1" android:ellipsize="end" />
+            <ImageView style="@style/PastillaFlecha" />
+        </LinearLayout>
         <LinearLayout android:orientation="horizontal" android:layout_marginTop="10dp"
             android:layout_width="match_parent" android:layout_height="wrap_content">
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/pdf" android:text="PDF" android:layout_weight="1"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="0dp" android:layout_height="wrap_content" />
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp" android:textColor="@color/boton_pdf_texto"
+                app:backgroundTint="@color/boton_pdf_fondo"
+                app:icon="@drawable/ic_documento" app:iconSize="16dp"
+                app:iconGravity="textStart" app:iconTint="@color/boton_pdf_texto" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/html" android:text="HTML" android:layout_weight="1"
                 style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="0dp" android:layout_height="wrap_content" />
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="5dp" android:textColor="@color/boton_html_texto"
+                app:strokeColor="@color/boton_html_borde"
+                app:icon="@drawable/ic_info" app:iconSize="16dp"
+                app:iconGravity="textStart" app:iconTint="@color/boton_html_texto" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

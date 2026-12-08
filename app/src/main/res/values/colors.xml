@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="verde_uteq">#FF17623B</color>
+    <color name="verde_suave">#FFE9F3EC</color>
+    <color name="dorado">#FFC7A30A</color>
+    <color name="dorado_suave">#FFFBF4DA</color>
+    <color name="fondo">#FFF3F6F4</color>
+    <color name="borde">#FFE0E8E2</color>
+    <color name="texto">#FF1F2A24</color>
+    <color name="texto_gris">#FF6B756E</color>
 </resources>

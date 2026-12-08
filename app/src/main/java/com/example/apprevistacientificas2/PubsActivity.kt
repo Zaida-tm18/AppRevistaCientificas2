@@ -17,6 +17,11 @@ class PubsActivity : AppCompatActivity() {
         id = intent.getStringExtra("issue_id").orEmpty()
         if (id.isBlank()) { finish(); return }
         configurarLista("Artículos científicos", adaptador) { cargar() }
+        mostrarDetalle(
+            "Regresar a Ediciones", intent.getStringExtra("titulo").orEmpty(),
+            intent.getStringExtra("meta").orEmpty(),
+            intent.getStringExtra("portada").orEmpty()
+        )
         cargar()
     }
     private fun cargar() {
@@ -29,7 +34,7 @@ class PubsActivity : AppCompatActivity() {
                 arr.optJSONObject(i)?.let { datos.add(Publicacion.desde(it)) }
             adaptador.notifyDataSetChanged()
             estado.text = if (datos.isEmpty()) "Sin artículos · Reintentar"
-            else "${datos.size} artículos · Tocar para actualizar"
+            else "${datos.size} artículos científicos · Tocar para actualizar"
         }, { estado.text = "$it · Tocar para reintentar" })
     }
     override fun onDestroy() {

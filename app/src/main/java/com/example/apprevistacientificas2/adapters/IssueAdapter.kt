@@ -23,13 +23,15 @@ class IssueAdapter(private val datos: List<Issue>) :
     override fun onCreateViewHolder(p: ViewGroup, t: Int) = Holder(
         LayoutInflater.from(p.context).inflate(R.layout.item_issue, p, false)
     )
+    private fun meta(x: Issue) = "Vol. ${x.volumen} · Núm. ${x.numero} (${x.anio})"
     override fun getItemCount() = datos.size
     override fun onBindViewHolder(h: Holder, pos: Int) {
         val x = datos[pos]
         h.titulo.text = x.titulo
-        h.meta.text = "Vol. ${x.volumen} · Núm. ${x.numero} · ${x.anio}"
-        h.fecha.text = x.fecha
-        h.doi.text = x.doi
+        h.meta.text = meta(x)
+        h.fecha.text = "Publicado el: ${x.fecha}"
+        h.doi.text = "DOI: ${x.doi}"
+        h.doi.visibility = if (x.doi.isBlank()) android.view.View.GONE else android.view.View.VISIBLE
         Glide.with(h.portada).load(x.portada)
             .placeholder(android.R.drawable.ic_menu_gallery)
             .error(android.R.drawable.ic_menu_gallery).into(h.portada)
@@ -37,6 +39,8 @@ class IssueAdapter(private val datos: List<Issue>) :
             val i = Intent(it.context, PubsActivity::class.java)
             i.putExtra("issue_id", x.id)
             i.putExtra("titulo", x.titulo)
+            i.putExtra("meta", meta(x))
+            i.putExtra("portada", x.portada)
             it.context.startActivity(i)
         }
     }

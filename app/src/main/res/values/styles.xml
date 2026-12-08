@@ -3,7 +3,88 @@
     <style name="Theme.RevistasUTEQ" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">#17623B</item>
         <item name="colorSecondary">#C7A30A</item>
-        <item name="android:statusBarColor">#17623B</item>
+        <item name="android:statusBarColor">#F3F6F4</item>
         <item name="android:navigationBarColor">#F3F6F4</item>
+    </style>
+
+    <style name="Tarjeta">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="strokeColor">@color/borde</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Portada">
+        <item name="android:layout_width">82dp</item>
+        <item name="android:layout_height">92dp</item>
+        <item name="android:background">@drawable/bg_portada</item>
+        <item name="android:padding">2dp</item>
+        <item name="android:scaleType">centerCrop</item>
+    </style>
+
+    <style name="TextoGris">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/texto_gris</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="Barra">
+        <item name="android:layout_width">3dp</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:background">@drawable/bg_barra</item>
+    </style>
+
+    <style name="TituloTarjeta">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/verde_uteq</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Pastilla">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@drawable/bg_pastilla</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">5dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+
+    <style name="PastillaTexto">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:textColor">@color/verde_uteq</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="PastillaFlecha">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:background">@drawable/bg_circulo</item>
+        <item name="android:padding">3dp</item>
+        <item name="android:src">@drawable/ic_chevron</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/white</item>
+    </style>
+
+    <style name="IconoPequeno">
+        <item name="android:layout_width">14dp</item>
+        <item name="android:layout_height">14dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/verde_uteq</item>
     </style>
 </resources>

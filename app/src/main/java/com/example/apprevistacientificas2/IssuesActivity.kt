@@ -28,6 +28,11 @@ class IssuesActivity : AppCompatActivity() {
         id = intent.getStringExtra("journal_id").orEmpty()
         if (id.isBlank()) { finish(); return }
         configurarLista("Ediciones de la revista", adaptador) { cargar() }
+        mostrarDetalle(
+            "Regresar a Revistas", intent.getStringExtra("titulo").orEmpty(),
+            "${intent.getStringExtra("sigla").orEmpty().uppercase()} · EDICIONES PUBLICADAS",
+            intent.getStringExtra("portada").orEmpty()
+        )
         cargar()
     }
 
@@ -41,7 +46,7 @@ class IssuesActivity : AppCompatActivity() {
                 arr.optJSONObject(i)?.let { datos.add(Issue.desde(it)) }
             adaptador.notifyDataSetChanged()
             estado.text = if (datos.isEmpty()) "Sin ediciones · Reintentar"
-            else "${datos.size} ediciones · Tocar para actualizar"
+            else "${datos.size} ediciones encontradas · Tocar para actualizar"
         }, { estado.text = "$it · Tocar para reintentar" })
     }
 

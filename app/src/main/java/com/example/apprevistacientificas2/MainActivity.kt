@@ -15,7 +15,7 @@ class MainActivity : AppCompatActivity() {
     private val adaptador = RevistaAdapter(datos)
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        configurarLista("Revistas científicas", adaptador) { cargar() }
+        configurarLista("Revistas Científicas UTEQ", adaptador) { cargar() }
         cargar()
     }
     private fun cargar() {
@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
                 arr.optJSONObject(i)?.let { datos.add(Revista.desde(it)) }
             adaptador.notifyDataSetChanged()
             estado.text = if (datos.isEmpty()) "Sin revistas · Tocar para actualizar"
-            else "${datos.size} revistas · Tocar para actualizar"
+            else "${datos.size} revistas disponibles · Tocar para actualizar"
         }, { estado.text = "$it · Tocar para reintentar" })
     }
     override fun onDestroy() {

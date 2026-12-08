@@ -1,19 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/raiz" android:orientation="vertical"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#F3F6F4">
-    <TextView android:id="@+id/encabezado"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:background="#17623B" android:padding="20dp"
-        android:text="Revistas UTEQ" android:textColor="#FFFFFF"
-        android:textSize="22sp" android:textStyle="bold" />
-    <TextView android:id="@+id/estado"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:padding="12dp" android:text="Cargando…"
-        android:textColor="#44564B" android:textSize="14sp" />
+    android:background="@color/fondo">
+
+    <LinearLayout android:id="@+id/regresar" android:visibility="gone"
+        android:layout_width="wrap_content" android:layout_height="48dp"
+        android:layout_marginStart="4dp" android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_atras" app:tint="@color/verde_uteq"
+            android:importantForAccessibility="no" />
+        <TextView android:id="@+id/textoRegresar" android:layout_marginStart="12dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/verde_uteq" android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cabeceraInicio" style="@style/Tarjeta"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:padding="10dp">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp"
+                android:layout_marginEnd="8dp" android:background="@drawable/bg_icono"
+                android:padding="4dp" android:src="@drawable/ic_documento"
+                app:tint="@color/dorado" android:importantForAccessibility="no" />
+            <View style="@style/Barra" />
+            <TextView android:id="@+id/encabezado" style="@style/TituloTarjeta"
+                android:text="Revistas Científicas UTEQ" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cabeceraDetalle" style="@style/Tarjeta"
+        android:visibility="gone"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_horizontal" android:orientation="vertical"
+            android:padding="12dp">
+            <ImageView android:id="@+id/portadaCabecera" style="@style/Portada"
+                android:layout_width="66dp" android:layout_height="76dp"
+                android:contentDescription="Portada" />
+            <TextView android:id="@+id/tituloCabecera" android:layout_marginTop="8dp"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/verde_uteq"
+                android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/subtituloCabecera" android:layout_marginTop="2dp"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="@color/dorado"
+                android:textSize="11sp" android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView android:id="@+id/estado" style="@style/TextoGris"
+        android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:paddingTop="12dp" android:paddingBottom="6dp"
+        android:text="Cargando…" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/lista" android:layout_width="match_parent"
         android:layout_height="0dp" android:layout_weight="1"
-        android:padding="12dp" android:clipToPadding="false" />
+        android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:paddingTop="4dp" android:paddingBottom="12dp"
+        android:clipToPadding="false" />
 </LinearLayout>
