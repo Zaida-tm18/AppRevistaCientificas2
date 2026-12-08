@@ -1,7 +1,9 @@
-<img width="1080" height="2400" alt="Interfaz08120050" src="https://github.com/user-attachments/assets/04bac867-0e55-4406-9904-4b543a91d456" />
+<img width="1080" height="2400" alt="Interfaz08120118" src="https://github.com/user-attachments/assets/aae1658c-8a31-4582-8b5a-44a305ff2c84" />
 
-<img width="1080" height="2400" alt="Interfaz08120048" src="https://github.com/user-attachments/assets/55d58c99-a000-4219-8fd3-6f5e555d3d57" />
+<img width="1080" height="2400" alt="Interfaz08120119" src="https://github.com/user-attachments/assets/9751412c-8285-4a01-910e-9f3a4d396301" />
 
-<img width="1080" height="2400" alt="Interfaz08120053" src="https://github.com/user-attachments/assets/6878ee03-93c8-42ce-9fd4-231e190d8797" />
+<img width="1080" height="2400" alt="Interfaz08120121" src="https://github.com/user-attachments/assets/cd33f412-5b93-45b8-8a7a-0863cd687c7c" />
 
-<img width="1080" height="2400" alt="Interfaz08120049" src="https://github.com/user-attachments/assets/33b2de27-d36a-4c4e-af49-5cee945da6f9" />
+<img width="1080" height="2400" alt="Interfaz0812012152" src="https://github.com/user-attachments/assets/d573928c-087a-4a2c-9811-1b7dc5a3b184" />
+
+<img width="1080" height="2400" alt="Interfaz0812012238" src="https://github.com/user-attachments/assets/5a7dea96-b8f9-494d-b10f-95303e41e766" />
