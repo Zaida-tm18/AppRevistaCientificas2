@@ -27,6 +27,12 @@
             android:name=".IssuesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PubsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HtmlActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

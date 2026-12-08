@@ -1,5 +1,6 @@
 package com.example.apprevistacientificas2.models
 
+import com.example.apprevistacientificas2.Enlaces
 import org.json.JSONObject
 data class Publicacion(
     val titulo: String, val seccion: String, val autores: String,
@@ -24,8 +25,8 @@ data class Publicacion(
             for (i in 0 until g.length()) {
                 val item = g.optJSONObject(i) ?: continue
                 val url = item.optString("UrlViewGalley")
-//                if (item.optString("label").equals(tipo, true)
-//                    && Enlaces.seguro(url)) return url
+                if (item.optString("label").equals(tipo, true)
+                    && Enlaces.seguro(url)) return url
             }
             return ""
         }
